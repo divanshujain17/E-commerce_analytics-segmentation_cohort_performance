@@ -1,0 +1,78 @@
+Layer 1: Data Foundations & Customer Health (Phases 1–6)
+Phase 1: Schema Architecture & Data Ingestion (MySQL)   
+Core Problem: [Certain] Establishing normalized tables with strict primary/foreign key constraints and loading the 9 Olist CSV datasets without data type truncation (such as enforcing DECIMAL(10,2) on monetary fields).   
+Key Deliverable: Data Definition Language (DDL) creation scripts, relational integrity mapping, and LOAD DATA LOCAL INFILE automation.   
+Current Status: Completed with schema fixes applied.   
+
+Phase 2: Exploratory Data Analysis & Data Cleansing (Python)   
+Core Problem: [Certain] Profiling missing records, identifying orphaned IDs, standardizing timestamp formats, and treating extreme statistical outliers (using IQR).   
+Key Deliverable: Automated quality audit script generating completeness and uniqueness scores in Ecommerce_Analysis.ipynb.   
+Current Status: Data loaded; statistical profiling and cleaning pipeline in progress.   
+
+Phase 3: Sales Performance & Time-Series Growth (SQL + Power BI)   
+Core Problem: [Certain] Tracking historical order velocity, monthly revenue progression, and Average Order Value (AOV) fluctuations.   
+Key Deliverable: SQL date-truncation window queries (LAG/LEAD for Month-over-Month variance) and executive KPI cards in Power BI.   
+Current Status: Completed in SQL and Power BI Executive Overview.   
+
+Phase 4: Customer Segmentation & RFM Scoring (SQL + Python)   
+Core Problem: [Certain] Segmenting 95,000+ buyers based on Recency (days inactive), Frequency (order volume), and Monetary value (total spend).   
+Key Deliverable: Custom rule-based frequency overrides (to account for the 97% single-order distribution) and scatter/distribution visuals.   
+Current Status: Completed in SQL and visualized in Power BI.   
+
+Phase 5: Customer Lifetime Value (CLV) & Pareto Analysis (SQL + Python + DAX)   
+Core Problem: [Certain] Calculating the total historical revenue per customer, ranking top spenders, and checking revenue concentration against the 80/20 Pareto rule.   
+Key Deliverable: Cumulative spend queries (SUM() OVER (ORDER BY ...)), Python Pareto curves (confirming top 20% generate 53.52%), and dynamic [Average CLV] DAX measures.   
+Current Status: Completed across SQL and Python.   
+
+Phase 6: Monthly Cohort Retention Analysis (SQL + Python + Power BI)   
+Core Problem: [Certain] Tracking user retention decay by grouping customers into acquisition cohorts (signup month) and measuring survival over Months 1 through 12.   
+Key Deliverable: Month-offset matrix (PERIOD_DIFF/TIMESTAMPDIFF), Seaborn retention heatmap (identifying the 0.6% Month-1 drop-off), and Power BI retention grid.   
+Current Status: SQL matrix written; Python heatmap verified; Power BI matrix page pending.   
+
+Layer 2: Geographic & Logistics Fulfillment Analytics (Phases 7–8)
+Phase 7: Geographic Analysis & Regional Penetration (SQL + Power BI)   
+Core Problem: [Certain] Mapping revenue density across states and cities, identifying shipping distance penalties, and evaluating regional sales concentration.   
+Key Deliverable: State-level revenue contribution queries (SUM(price) * 100.0 / SUM(SUM(price)) OVER()), Power BI filled maps, and regional AOV tables.   
+Current Status: Queued for next execution.   
+
+Phase 8: Delivery SLA Performance & Logistics Bottlenecks (SQL + Power BI)   
+Core Problem: [Certain] Auditing carrier performance by comparing estimated delivery dates against actual customer arrival timestamps to isolate systemic fulfillment delays.   
+Key Deliverable: Delivery delay delta calculations, On-Time Delivery Rate (OTDR) KPIs, and carrier delay severity scorecards.   
+Current Status: Pending.   
+
+Layer 3: Financial, Operational & Experience Audits (Phases 9–13)
+Phase 9: Payment Method & Installment Analytics (SQL + Power BI)   
+Core Problem: [Certain] Analyzing payment type adoption (credit card, boleto, voucher, debit card) and measuring how installment counts correlate with basket sizes.   
+Key Deliverable: Payment mix distribution queries, installment vs. AOV trend visuals, and payment failure/reconciliation exception reports.   
+Current Status: Pending.   
+
+Phase 10: Customer Review Sentiment & SLA Impact (Python + SQL)   
+Core Problem: [Certain] Identifying the root causes of 1-star and 2-star reviews by statistically correlating ratings with freight costs and shipping delays.   
+Key Deliverable: Binned delay vs. review score correlation tests (ANOVA/Pearson), text tokenization on review comments, and category sentiment breakdown.   
+Current Status: Pending.   
+
+Phase 11: Seller Performance & Marketplace Ranking (SQL + Power BI)   
+Core Problem: [Certain] Evaluating merchant reliability, sales volume, return/delay ratios, and product fulfillment speed across third-party sellers.   
+Key Deliverable: Seller ranking matrix using DENSE_RANK(), merchant defect rate tracking, and top-tier seller concentration metrics.   
+Current Status: Pending.   
+
+Phase 12: Order Lifecycle & Operational Status Dashboard (SQL + Power BI)   
+Core Problem: [Certain] Tracking end-to-end order processing stages (approval, carrier dispatch, delivery, cancellation) to pinpoint operational lag.   
+Key Deliverable: Processing-time duration metrics (DATEDIFF), order cancellation rate root-cause queries, and operational flow funnel visuals.   
+Current Status: Pending.   
+
+Phase 13: Catalog Density & Inventory Dimensions (SQL + Python)   
+Core Problem: [Certain] Assessing product catalog health, physical freight profile impact (weight and volume vs. shipping cost), and isolating unsold inventory.   
+Key Deliverable: Unsold SKU isolation queries (LEFT JOIN ... WHERE order_id IS NULL), product physical density clustering, and category-level pricing grids.   
+Current Status: Pending.   
+
+Layer 4: Advanced Modeling & Predictive Intelligence (Phases 14–15)
+Phase 14: Market Basket Analysis & Product Affinity (Python)   
+Core Problem: [Certain] Identifying which product categories are frequently purchased together in multi-item orders to optimize cross-selling recommendations.   
+Key Deliverable: Association rule mining via the Apriori algorithm in Python, calculating Support, Confidence, and Lift metrics.   
+Current Status: Pending.   
+
+Phase 15: Demand & Revenue Forecasting (Python - Time Series)   
+Core Problem: [Certain] Projecting order volume and revenue for upcoming quarters to assist inventory planning and seasonal demand spikes (e.g., Black Friday).   
+Key Deliverable: Time-series models (ARIMA or Prophet) evaluating RMSE/MAPE, tracking trend and seasonality components.   
+Current Status: Pending.   

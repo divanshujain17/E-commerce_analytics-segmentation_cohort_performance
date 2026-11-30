@@ -1,0 +1,9 @@
+lifecycle_month,cohort_type,cohort_month,cohort_size,active_customers,retention_rate
+1,Strongest,2018-07-01,6071,44,0.72
+1,Weakest,2016-10-01,321,0,0.0
+3,Strongest,2017-06-01,3139,13,0.41
+3,Weakest,2016-10-01,321,0,0.0
+6,Strongest,2017-01-01,764,4,0.52
+6,Weakest,2018-03-01,6965,0,0.0
+12,Strongest,2017-01-01,764,6,0.79
+12,Weakest,2016-10-01,321,0,0.0
