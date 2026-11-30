@@ -1,182 +1,190 @@
-# E-Commerce Analytics: Sales, Customers, Retention, and Operations
+# E-commerce Analytics: Customer Segmentation and Cohort Performance
 
-An end-to-end analytics project using the Brazilian Olist e-commerce dataset. The project combines a normalized MySQL model, reproducible Python analysis, and Power BI reporting across sales, customer value, retention, products, geography, and operations.
+An end-to-end analysis of the Brazilian Olist e-commerce marketplace using MySQL, Python, and Power BI. The project explores sales, customer behavior, retention, product and seller performance, payments, reviews, and delivery operations.
 
-## Business Problem
+## Project Overview
 
-The analysis answers a progression of business questions: how much the business sells, who buys, who returns, which customers and products are valuable, where demand is concentrated, and where operations need attention.
+The analysis connects customer, order, item, payment, product, seller, review, and geolocation data to answer questions such as:
 
-## Delivery Roadmap
+- How concentrated are customer purchases and revenue?
+- Which customer groups are active, high value, or at risk?
+- How often do customers purchase again after their first order?
+- Which products, categories, and states contribute the most revenue?
+- How do delivery timelines relate to on-time performance and reviews?
+- Which payment methods and installment counts are most common?
+- What product-category pairs may present cross-sell opportunities?
 
-The project is organized into four layers. `Git/` is the canonical working copy; the numbered SQL files and Python modules are the executable source of truth.
+Revenue and customer value are calculated primarily from `order_items.price`. Freight is analyzed separately. Customer value in this project is historical observed revenue, not a predictive lifetime-value model.
 
-### Layer 1: Data Foundations and Customer Health
+## Power BI Dashboard
 
-| Phase | Scope | Status | Primary deliverable |
-| --- | --- | --- | --- |
-| 1 | MySQL schema architecture and ingestion | Complete | Normalized DDL, keys, decimal-safe columns, and `LOAD DATA LOCAL INFILE` setup |
-| 2 | Python profiling and cleansing | In progress | `python/data_quality_audit.py` for completeness, uniqueness, orphan IDs, timestamps, and IQR flags |
-| 3 | Sales performance and time series | Complete | Monthly revenue, AOV, growth outputs, and executive Power BI KPIs |
-| 4 | Customer segmentation and RFM scoring | Complete | Rule-based five-segment RFM output and customer visuals |
-| 5 | Observed CLV and Pareto analysis | Complete | Historical customer value, ranked spend, cumulative concentration, and CLV extracts |
-| 6 | Monthly cohort retention | Complete in SQL/Python | Cohort offset matrix, retention heatmap, and reusable retention extracts; Power BI matrix remains a presentation enhancement |
+Open [`dashboard/Ecommerce_Analytics_Report.pbix`](./dashboard/Ecommerce_Analytics_Report.pbix) in Power BI Desktop. The report contains six pages:
 
-### Layer 2: Geographic and Logistics Fulfillment
+| Page | Analysis |
+|---|---|
+| Overview | Revenue, order volume, average order value, revenue trend and forecast, payment mix, and installment spend |
+| Customer RFM & CLV | RFM-based customer segments, historical customer value, and revenue concentration |
+| Cohort Retention | Acquisition cohorts and repeat purchasing by months since first purchase |
+| Geographic & Logistics SLA | State revenue and freight burden, delivery speed, on-time delivery, and fulfillment stages |
+| Customer Experience & Reviews | Review scores, one-star rates, delivery-delay patterns, and lower-rated categories |
+| Seller & Catalog Health | Seller dispatch, category freight burden, and category cross-sell rules |
 
-| Phase | Scope | Status | Primary deliverable |
-| --- | --- | --- | --- |
-| 7 | Geographic analysis and regional penetration | Complete | State, city, ZIP, revenue density, and regional AOV queries |
-| 8 | Delivery SLA and logistics bottlenecks | Complete | Delivery deltas, on-time rate, late-order analysis, and state/category breakdowns |
+The published report is available at [Power BI](https://app.powerbi.com/groups/me/reports/caf13aad-fb2d-423e-a1e9-7f220924c766/88826355fb5b5b1e8cfc?experience=power-bi). The link is also stored in [`dashboard/Dashboard Link.txt`](./dashboard/Dashboard%20Link.txt).
 
-### Layer 3: Financial, Operational, and Experience Audits
+### Dashboard Screenshots
 
-| Phase | Scope | Status | Primary deliverable |
-| --- | --- | --- | --- |
-| 9 | Payments and installment analytics | Complete | Payment mix, transaction value, installments, and category payment analysis |
-| 10 | Reviews and SLA impact | Data-ready, optional inputs | Review/delay queries in `sql/14_review_and_seller_extensions.sql`; review CSV is required for execution |
-| 11 | Seller performance and marketplace ranking | Data-ready, optional inputs | Seller scorecard queries; seller CSV is required for execution |
-| 12 | Order lifecycle and operational status | Complete | Approval, processing, carrier, delivery, cancellation, and funnel metrics |
-| 13 | Catalog density and inventory dimensions | Complete | Catalog/freight analysis and unsold SKU isolation |
+#### Overview
 
-### Layer 4: Advanced Modeling and Predictive Intelligence
+<p align="center">
+  <img src="./screenshots/Overview.png" alt="Power BI overview page" width="900">
+</p>
 
-| Phase | Scope | Status | Primary deliverable |
-| --- | --- | --- | --- |
-| 14 | Market basket and product affinity | Complete, optional dependency | Apriori support, confidence, lift, and association-rule export |
-| 15 | Demand and revenue forecasting | Added | `python/revenue_forecast.py` with seasonal exponential smoothing, holdout RMSE/MAPE, and quarterly forecast output |
+#### Customer RFM & CLV
 
-### Execution order
+<p align="center">
+  <img src="./screenshots/Customer%20RFM%20&%20CLV.png" alt="Customer RFM and historical value dashboard" width="900">
+</p>
 
-Run `sql/01_database_setup.sql` through the numbered SQL modules in order. Run the Python modules from `Git/` with the repository root as the working directory. Generated extracts belong in `sql/reports/`; source datasets and report outputs are not mixed with analysis code.
+#### Cohort Retention
 
-### SQL and data setup
+<p align="center">
+  <img src="./screenshots/Cohort%20Retention.png" alt="Cohort retention dashboard" width="900">
+</p>
 
-The numbered SQL scripts create the normalized MySQL model, load the available Olist source data, and provide analysis for each supported phase.
+#### Geographic & Logistics SLA
 
-Run the scripts in numeric order from `sql/` after placing the CSV files in `datasets/`.
+<p align="center">
+  <img src="./screenshots/Geographic%20&%20Logistics%20SLA.png" alt="Geographic and logistics dashboard" width="900">
+</p>
 
-### Phase 2: Python
+#### Customer Experience & Reviews
 
-Open `notebook/Ecommerce_Analysis.ipynb`. It uses relative paths and writes reusable CSV outputs to `sql/reports/` for quality, RFM, CLV, cohort retention, product analysis, delivery, payment, and time series analysis.
+<p align="center">
+  <img src="./screenshots/Customer%20Experience%20&%20Reviews.png" alt="Customer experience and reviews dashboard" width="900">
+</p>
 
-Install the required packages with:
+#### Seller & Catalog Health
 
-```text
-pandas
-numpy
-matplotlib
-seaborn
-jupyter
-statsmodels
-mlxtend  # optional, for market basket analysis
-```
+<p align="center">
+  <img src="./screenshots/Seller%20&%20Catalog%20Health.png" alt="Seller and catalog health dashboard" width="900">
+</p>
 
-### Power BI
+## Key Dashboard Results
 
-Open `dashboard/Ecommerce_Analytics_Report.pbix` to explore the available report pages:
+The following values are displayed in the current Power BI report:
 
-- Executive overview
-- Customer analysis and RFM segmentation
-- Product performance
-- Time series performance
-- Customer lifetime value and retention
-- Geographic and operational analysis
+- **Revenue:** $13.59M across **99.44K orders**, with an average order value of **$136.68**.
+- **Customer purchasing:** **96.89%** one-time buyers; average Month-1 cohort retention is **0.48%** and Month-3 retention is **0.25%**.
+- **Revenue concentration:** the top 20% of customers contribute **56.78%** of observed customer revenue.
+- **Geographic and delivery:** average delivery time is **12.50 days**, on-time delivery is **91.89%**, and freight burden is **14.21%**.
+- **Customer experience:** average review score is **4.16**; **11.51%** of reviews are one star.
+- **Seller operations:** average seller dispatch time is **2.80 days**.
 
-The next presentation enhancement is a dedicated Customer Retention & Cohort matrix page in Power BI, followed by a forecast page using `sql/reports/revenue_forecast.csv`.
+These are report-specific figures. The notes and SQL analyses also contain results calculated from different customer populations, filters, and definitions. For example, one SQL result reports a **3.12%** repeat-customer rate, while the dashboard's one-time-buyer KPI implies a different repeat rate. Treat these as separate until the underlying populations and measures are reconciled; do not combine them into one headline metric.
 
-Dashboard screenshots are available in `Images/`.
+## Data
 
-## Business Questions Answered
+The `datasets/` folder contains the Olist source tables and prepared analysis files.
 
-### Executive sales answers
+| File | Contents |
+|---|---|
+| `olist_customers_dataset.csv` | Customer IDs, city, state, and postal-code prefix |
+| `olist_orders_dataset.csv` | Order status and purchase, approval, shipping, and delivery timestamps |
+| `olist_order_items_dataset.csv` | Products, sellers, item prices, and freight values per order |
+| `olist_order_payments_dataset.csv` | Payment types, values, and installment counts |
+| `olist_order_reviews_dataset.csv` | Review scores and comments |
+| `olist_products_dataset.csv` | Product categories and physical attributes |
+| `olist_sellers_dataset.csv` | Seller location attributes |
+| `olist_geolocation_dataset.csv` | Postal-code geolocation information |
+| `product_category_name_translation.csv` | Portuguese-to-English product category names |
 
-1. **How much revenue, how many orders, customers, and what AOV?** 
-Approximately **$13.6M** in delivered-item revenue across **98.7K orders** and **93.4K unique customers**, with an overall AOV of approximately **$137.70**.
-2. **Which states generate revenue?** 
-**Sao Paulo** leads by a wide margin at approximately **$5.21M**, followed by Rio de Janeiro at **$1.82M** and Minas Gerais at **$1.59M**. Smaller states can show higher AOV despite lower total revenue.
-3. **Which categories perform best?** 
-**Beauty & Health** leads revenue at **$1.23M**, followed by Watches Gifts at **$1.17M** and Bed, Bath & Table Linens at **$1.02M**.
-4. **How does revenue change over time?** 
-Revenue rises through 2017, peaks in **November 2017 at approximately $987.8K**, remains strong in December and January, and then fluctuates through 2018.
+Prepared files in the same folder include customer segments, RFM scores, product analysis, state names, and monthly time-series results. Additional notebook and SQL outputs are stored in their respective folders.
 
-### Customer and RFM answers
+## Analysis Workflow
 
-5. **Who are high-value and at risk?** 
-The retained segmentation identifies High Value Active, High Value At Risk, Recent Low Value, At Risk, and Regular Customers. High Value Active customers have the largest segment value at approximately **$6.05M**, while High Value At Risk customers contribute approximately **$1.98M** and are the clearest re-engagement audience.
-6. **How many purchase once?** 
-Approximately **96.95%** of unique customers purchase once, confirming that repeat purchase and retention are the primary growth opportunity.
-7. **Which segments generate revenue?** 
-High Value Active contributes the most value, followed by Regular Customers at approximately **$4.02M**. High Value At Risk customers have a higher average observed value than High Value Active customers, so retention work should prioritize them despite their smaller population.
+### 1. MySQL schema and data loading
 
-### CLV and retention answers
+[`sql/Phases/`](./sql/Phases/) contains standalone SQL scripts for Phases 3–13. The Phase 1 database setup is [`sql/Baisc_Analysis/01_database_setup.sql`](./sql/Baisc_Analysis/01_database_setup.sql); the other foundational scripts are in [`sql/Baisc_Analysis/`](./sql/Baisc_Analysis/). The original combined script is retained in [`sql/Raw/e-commerce_analysis.sql`](./sql/Raw/e-commerce_analysis.sql), and exported query results are in [`sql/reports/`](./sql/reports/).
 
-8. **What is observed CLV?** 
-Observed CLV is historical customer revenue, not a forecast. The current report measures customer lifetime revenue, average customer value, top customers, revenue concentration, CLV by state, and CLV by category.
-9. **What proportion of revenue comes from the top 10% and top 20%?** 
-The notebook calculates both shares from the customer-level monetary distribution and writes the ranked data used by the Pareto chart. These are concentration measures, not predictive CLV estimates.
-10. **When do customers return?** 
-Cohort retention falls sharply after the first purchase month. The cohort extract and heatmap expose month 1, month 3, and month 6 retention by acquisition cohort, making the retention problem visible by timing rather than only as a one-time-buyer percentage.
+Run the Phase 1 setup script first. It creates the MySQL schema, defines monetary data types and primary keys, and loads the source CSVs with `LOAD DATA LOCAL INFILE`. Use a MySQL connection that permits `LOCAL INFILE`; the example paths are relative to the project directory and may need adjustment for your environment. The Olist source does not contain a customer signup timestamp or a carrier identifier: cohort analysis therefore uses first purchase, and delivery SLA results are reported at order/state level.
 
-### Product, geography, and operations answers
+### 2. Python analysis
 
-11. **Which categories attract high-value customers?** 
-The CLV-by-category output ranks categories by unique customers, total revenue, and revenue per customer; category results should be interpreted alongside catalog size and order volume rather than revenue alone.
-12. **Where are customers concentrated?** 
-Sao Paulo dominates customers, orders, and revenue. City-level and ZIP-prefix outputs add the detail needed for ranking cities and building a bubble or filled map.
-13. **How is delivery performing?** 
-The operations SQL and notebook calculate average delivery days, on-time percentage, late orders, approval time, processing time, and carrier-to-customer time, with state and category breakdowns. These outputs identify operational bottlenecks without treating missing timestamps as completed deliveries.
-14. **Which payment methods dominate?** 
-The payment module compares payment type, payment value, average transaction value, installments, and payment method by category. Reviews, seller satisfaction, and seller-balanced scoring require the optional source files documented in `sql/14_review_and_seller_extensions.sql`.
-15. **What demand should be planned for next?** 
-The forecasting module validates a short-horizon revenue forecast with holdout RMSE and MAPE, then writes the next three monthly estimates to `sql/reports/revenue_forecast.csv`.
+[`notebook/Ecommerce_Analysis.ipynb`](./notebook/Ecommerce_Analysis.ipynb) contains exploratory analysis and visualizations. Generated files include [`apriori_rules.csv`](./notebook/apriori_rules.csv), cohort summaries and heatmap data, [`cohorts_retention_cleaned.csv`](./notebook/cohorts_retention_cleaned.csv), and [`forecast_series.csv`](./notebook/forecast_series.csv). The cohort visualizations are [`cohort_retention_heatmap.png`](./notebook/cohort_retention_heatmap.png) and [`retention_trend_plot.png`](./notebook/retention_trend_plot.png).
 
-## Key Findings
+### 3. Power BI reporting
 
-- The business is large but highly retention-dependent: roughly 97% of unique customers purchase only once.
-- Revenue is geographically concentrated in Sao Paulo, while several lower-volume states have higher AOVs.
-- Beauty & Health, Watches Gifts, and Bed, Bath & Table Linens are the leading revenue categories in the current extract.
-- November 2017 is the strongest observed revenue month.
-- High Value Active customers contribute the largest observed segment revenue, while High Value At Risk customers have the highest average observed value and should be prioritized for re-engagement.
-- Cohort retention declines quickly after the first purchase, which supports a dedicated retention page instead of relying on a generic customer-count visual.
-- The Pareto, delivery, payment, catalog, and market-basket modules generate the detailed outputs used for dashboard decisions. Refresh the extracts before publishing final KPI captions.
+The Power BI report presents the SQL and Python analyses as an interactive, multi-page dashboard. Supporting screenshots are in `screenshots/`.
 
-## Recommendations and Suggestions
+## Phase-to-Artifact Map
 
-### Customer retention
+| Phase | Focus | Main artifacts |
+|---|---|---|
+| 1 | Schema architecture and ingestion | [`01_database_setup.sql`](./sql/Baisc_Analysis/01_database_setup.sql) |
+| 2 | Data quality and cleansing | [`Ecommerce_Analysis.ipynb`](./notebook/Ecommerce_Analysis.ipynb), [`data_quality_audit.csv`](./sql/reports/data_quality_audit.csv), [`orphan_id_checks.csv`](./sql/reports/orphan_id_checks.csv), [`iqr_outlier_summary.csv`](./sql/reports/iqr_outlier_summary.csv) |
+| 3 | Sales and time-series growth | [`03_sales_performance_timeseries.sql`](./sql/Phases/03_sales_performance_timeseries.sql), [`time_series_analysis.csv`](./sql/reports/time_series_analysis.csv), Power BI Overview |
+| 4 | Customer RFM and segmentation | [`04_customer_rfm_segmentation.sql`](./sql/Phases/04_customer_rfm_segmentation.sql), [`rfm_scores.csv`](./sql/reports/rfm_scores.csv), Power BI Customer RFM & CLV |
+| 5 | Historical CLV and Pareto | [`05_customer_lifetime_value_pareto.sql`](./sql/Phases/05_customer_lifetime_value_pareto.sql), [`customer_clv.csv`](./sql/reports/customer_clv.csv), [`clv_pareto.csv`](./sql/reports/clv_pareto.csv) |
+| 6 | Monthly cohort retention | [`06_monthly_cohort_retention.sql`](./sql/Phases/06_monthly_cohort_retention.sql), [`cohorts_retention_cleaned.csv`](./notebook/cohorts_retention_cleaned.csv), retention heatmap, Power BI Cohort Retention |
+| 7 | Geographic and regional analysis | [`07_geographic_regional_analysis.sql`](./sql/Phases/07_geographic_regional_analysis.sql), [`state_sales.csv`](./sql/reports/state_sales.csv), Power BI Geographic & Logistics SLA |
+| 8 | Delivery SLA and logistics | [`08_delivery_sla_logistics.sql`](./sql/Phases/08_delivery_sla_logistics.sql), [`delivery_sla_performance.csv`](./sql/reports/delivery_sla_performance.csv), Power BI Geographic & Logistics SLA |
+| 9 | Payment methods and installments | [`09_payment_method_installment_analytics.sql`](./sql/Phases/09_payment_method_installment_analytics.sql), [`payment_performance.csv`](./sql/reports/payment_performance.csv), [`installment_depth_vs_avg.csv`](./sql/reports/installment_depth_vs_avg.csv), Power BI Overview |
+| 10 | Reviews and delivery impact | [`10_review_score_delivery_impact.sql`](./sql/Phases/10_review_score_delivery_impact.sql), Power BI Customer Experience & Reviews |
+| 11 | Seller performance | [`11_seller_performance_ranking.sql`](./sql/Phases/11_seller_performance_ranking.sql), Power BI Seller & Catalog Health |
+| 12 | Order lifecycle and operational status | [`12_order_lifecycle_operational_status.sql`](./sql/Phases/12_order_lifecycle_operational_status.sql), Power BI Geographic & Logistics SLA |
+| 13 | Catalog and inventory dimensions | [`13_catalog_inventory_dimensions.sql`](./sql/Phases/13_catalog_inventory_dimensions.sql), [`product_analysis.csv`](./sql/reports/product_analysis.csv), Power BI Seller & Catalog Health |
+| 14 | Market-basket analysis | [`apriori_rules.csv`](./notebook/apriori_rules.csv), [`rules_display.csv`](./sql/reports/rules_display.csv), Power BI Seller & Catalog Health |
+| 15 | Demand and revenue forecasting | [`forecast_series.csv`](./notebook/forecast_series.csv), [`revenue_forecast.csv`](./sql/reports/revenue_forecast.csv), [`revenue_forecast_metrics.csv`](./sql/reports/revenue_forecast_metrics.csv), Power BI Overview |
 
-- Prioritize **High Value At Risk** customers for personalized win-back campaigns because they combine high historical value with weak recent activity.
-- Build a first-to-second-purchase journey for **Recent Low Value** customers using category recommendations, time-limited incentives, and post-delivery follow-up.
-- Use the cohort retention matrix as the primary retention KPI. Track month 1, month 3, and month 6 retention by acquisition cohort instead of relying only on the overall repeat-customer rate.
+## Analytical Methods
 
-### Commercial growth
+- **Data quality:** completeness, duplicate and orphan checks, timestamp review, and outlier exploration.
+- **RFM segmentation:** recency, order frequency, and monetary value. Since approximately 97% of customers make one purchase, frequency has limited ability to distinguish most customers; the business segments therefore emphasize recency and monetary value.
+- **Historical customer value and Pareto analysis:** observed item revenue aggregated by customer and ranked to assess revenue concentration.
+- **Cohort retention:** Olist does not provide a signup timestamp, so customers are grouped by first-purchase month and measured for activity in later calendar months. A zero in a particular cohort month means no purchase was observed in that month, not that the customer never returned at another time.
+- **Sales, product, and state analysis:** revenue, order counts, average values, category contribution, and regional comparisons.
+- **Logistics and customer experience:** delivery duration, estimated-versus-actual delivery, freight, review scores, and seller dispatch time.
+- **Payments and basket analysis:** payment method mix, installment behavior, and category-level co-purchase rules.
+- **Time series:** monthly order and revenue trends, with a forecast series for the dashboard.
 
-- Protect inventory and promotional visibility for **Beauty & Health**, **Watches Gifts**, and **Bed, Bath & Table Linens**, while checking margin before increasing spend.
-- Use market-basket lift results to create bundles and cross-sell recommendations; require a minimum support threshold so rare combinations do not drive unreliable campaigns.
-- Compare category revenue with catalog size, price, freight, and unsold-SKU counts before expanding a category.
+## Findings and Business Opportunities
 
-### Regional and operational focus
+- **Retention is the primary opportunity.** About 96.9% of customers are one-time buyers in the current dashboard calculation. The high one-time share means customer acquisition is not translating into frequent repeat purchasing.
+- **Customer monetary value is highly skewed.** The notes report observed customer revenue from approximately $1 to $13,440. A small number of high-value customers contribute disproportionately to revenue.
+- **Revenue scale and value per customer differ by state.** São Paulo leads on total revenue, while smaller states such as Paraíba can show higher average customer value. Revenue and average value should be considered together.
+- **Revenue peaks in November 2017.** Interpret partial months at the beginning and end of the observation period cautiously.
+- **Delivery delays warrant attention.** The dashboard shows lower review scores among later-delivered orders, with a higher one-star rate for orders delayed by four or more days.
+- **Category and seller comparisons can guide action.** Use freight burden, review performance, sales contribution, and basket associations together; validate transaction counts before operationalizing cross-sell recommendations or small-category value estimates.
 
-- Maintain São Paulo as the core volume market, but test regional campaigns in states with higher AOV and lower order penetration.
-- Use late-order severity and on-time delivery rates to target logistics improvements by state and category rather than applying one national SLA action.
-- Reconcile payment totals against order and item revenue before publishing financial KPIs, especially where installments or multiple payment rows exist.
+## Recommended Actions
 
-### Data and modeling governance
-
-- Run `python/data_quality_audit.py` before each refresh and block publication when orphan IDs, missing timestamps, or monetary outliers exceed agreed thresholds.
-- Treat observed CLV and Pareto shares as historical measures, not forecasts of customer profitability.
-- Refit the revenue forecast when new monthly data is available and compare it with a seasonal-naive baseline; do not use the forecast for inventory decisions until error remains stable across multiple holdout windows.
-- Add the optional reviews and sellers datasets before marking Phases 10 and 11 as fully complete.
+1. Test retention and second-purchase campaigns for recent customers.
+2. Prioritize re-engagement for high-value customers who have become inactive.
+3. Use São Paulo for scale-focused activity while assessing customer value in smaller states separately.
+4. Review delivery delays and fulfillment stages to identify where on-time performance can improve.
+5. Use category sales, freight, review, and cross-sell evidence to inform inventory and marketing decisions.
+6. Reconcile metric definitions and customer populations before presenting a single repeat-rate or retention KPI externally.
 
 ## Repository Structure
 
 ```text
-Git/
-├── dashboard/     Power BI report and icons
-├── datasets/      Source CSV files
-├── Images/        Dashboard screenshots
-├── notebook/      Reproducible Python analysis
-├── python/        Optional ML analysis modules
-└── sql/           Database setup, phase analysis, and report extracts
+.
+├── dashboard/                 # Power BI report and icons
+├── datasets/                  # Olist source data and prepared CSVs
+├── notebook/                  # Python analysis and generated outputs
+├── screenshots/               # Power BI dashboard pages
+├── sql/
+│   ├── Baisc_Analysis/        # Foundational numbered SQL scripts
+│   ├── Phases/                # Phase 3-13 SQL scripts
+│   ├── Raw/                   # Original combined SQL script
+│   └── reports/               # Exported SQL analysis results
+├── notes.txt                  # Analysis notes, results, and caveats
+└── scope.txt                  # Original project scope and phases
 ```
 
-The CSV files are retained for reproducibility. Review dataset licensing and hosting limits before publishing the repository publicly.
+## Tools
+
+- **MySQL:** relational schema, CSV ingestion, joins, CTEs, window functions, and aggregations
+- **Python:** pandas, NumPy, Matplotlib, and Seaborn analysis and visualization
+- **Power BI:** Power Query, DAX, and interactive reporting
+
